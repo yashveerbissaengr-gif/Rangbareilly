@@ -1,7 +1,7 @@
 import { getProducts } from "@/lib/shopify/index";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Footer } from "@/components/layout/Footer";
-import { filterByPrice } from "@/lib/product-filters";
+import { filterByPriceTier } from "@/lib/product-filters";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 
 export default async function Under499Page() {
   const allProducts = await getProducts();
-  const matched = filterByPrice(allProducts, 499);
-  const products = matched.length > 0 ? matched : allProducts.slice(0, 8);
+  const products = filterByPriceTier(allProducts, 499);
 
   return (
     <>

@@ -2,7 +2,7 @@ import { getProducts } from "@/lib/shopify/index";
 import { GenZPromoBanner } from "@/components/ui/GenZPromoBanner";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { Footer } from "@/components/layout/Footer";
-import { filterByPrice } from "@/lib/product-filters";
+import { filterByPriceTier } from "@/lib/product-filters";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 
 export default async function Under299Page() {
   const allProducts = await getProducts();
-  const matched = filterByPrice(allProducts, 299);
-  const products = matched.length > 0 ? matched : allProducts.slice(0, 8);
+  const products = filterByPriceTier(allProducts, 299);
 
   return (
     <>

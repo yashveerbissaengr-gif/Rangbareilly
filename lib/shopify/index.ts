@@ -1,6 +1,7 @@
 import { Product, ProductVariant, ProductImage } from '@/types';
 import { shopifyFetch } from './client';
 import { getProductsQuery, getProductQuery } from './queries';
+import { getCuratedProductBySlug } from '@/lib/product-filters';
 
 
 
@@ -78,13 +79,13 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
       revalidate: 60,
     });
     
-    if (!body.data?.product) return undefined;
-    
-    return mapShopifyProductToFrontend(body.data.product);
+    if (body.data?.product) {
+      return mapShopifyProductToFrontend(body.data.product);
+    }
   } catch (error) {
     console.error("Error fetching product by slug:", error);
-    return undefined;
   }
+  return getCuratedProductBySlug(slug);
 }
 
 export async function getCollection(handle: string): Promise<Product[]> {

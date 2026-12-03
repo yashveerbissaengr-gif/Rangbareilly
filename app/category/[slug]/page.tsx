@@ -46,15 +46,11 @@ export default async function CategoryPage({
     collectionProducts = [];
   }
 
-  // 2) Keyword match across all products (title / tags / productType) — same as homepage logic
+  // 2) Category match across all products + curated catalog items
   const allProducts = await getProducts();
   const { filtered } = filterByCategory(allProducts, canonical);
 
-  const matched = collectionProducts.length > 0 ? collectionProducts : filtered;
-
-  // 3) Fallback to all products so the page never looks broken/empty
-  //    (same pattern homepage uses: `x.length > 0 ? x : allProducts.slice(0, 4)`)
-  const products = matched.length > 0 ? matched : allProducts;
+  const products = collectionProducts.length > 0 ? collectionProducts : filtered;
 
   return (
     <>
@@ -70,7 +66,7 @@ export default async function CategoryPage({
         </p>
         <ProductGrid
           products={products}
-          emptyMessage={`No products found in ${meta.title}.`}
+          emptyMessage={`No products found in ${meta.title}. New designs arriving soon!`}
         />
       </div>
       <Footer />

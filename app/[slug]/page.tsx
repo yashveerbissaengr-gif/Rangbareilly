@@ -65,8 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
     const allProducts = await getProducts();
     const { filtered } = filterByCategory(allProducts, category);
-    const matched = collectionProducts.length > 0 ? collectionProducts : filtered;
-    const products = matched.length > 0 ? matched : allProducts;
+    const products = collectionProducts.length > 0 ? collectionProducts : filtered;
 
     return (
       <>
@@ -78,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <p className="text-center text-xs font-bold uppercase tracking-widest text-[#E63956] mb-10">
             {products.length} product{products.length === 1 ? "" : "s"}
           </p>
-          <ProductGrid products={products} emptyMessage={`No products found in ${meta.title}.`} />
+          <ProductGrid products={products} emptyMessage={`No products found in ${meta.title}. New designs arriving soon!`} />
         </div>
         <Footer />
       </>
@@ -89,8 +88,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const price = normalizePriceSlug(slug);
   if (price !== null) {
     const allProducts = await getProducts();
-    const matched = filterByPrice(allProducts, price);
-    const products = matched.length > 0 ? matched : allProducts.slice(0, 8);
+    const products = filterByPrice(allProducts, price);
 
     return (
       <>
